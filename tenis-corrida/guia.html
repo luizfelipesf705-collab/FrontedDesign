@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guia | Aurum Run</title>
+<meta name="description" content="Como escolher o tênis de corrida certo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="index.html">Aurum<span>Run</span></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="index.html">Início</a>
+      <a href="modelos.html">Modelos</a>
+      <a href="guia.html" aria-current="page">Guia</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="secao">
+    <div class="wrap">
+      <span class="etiqueta">Guia de escolha</span>
+      <h2>Como escolher seu <span>tênis</span></h2>
+      <p class="intro">Quatro passos, nessa ordem. Leve suas meias de corrida quando for experimentar.</p>
+
+      <div class="passos">
+        <div class="passo">
+          <div>
+            <h3>Descubra sua pisada</h3>
+            <p>Olhe o desgaste da sola de um tênis velho. Gasto na parte de dentro indica pisada pronada: procure estabilidade. Gasto por igual ou na parte de fora indica pisada neutra ou supinada: amortecimento resolve.</p>
+          </div>
+        </div>
+        <div class="passo">
+          <div>
+            <h3>Pense no seu treino</h3>
+            <p>Rodagem leve e longões pedem amortecimento. Tiros e provas pedem um modelo leve e firme. Se você corre três vezes por semana ou mais, vale ter um de cada.</p>
+          </div>
+        </div>
+        <div class="passo">
+          <div>
+            <h3>Acerte o tamanho</h3>
+            <p>Deixe cerca de um dedo (1 cm) entre o dedão e a ponta do tênis. O pé incha durante a corrida, então experimente no fim do dia.</p>
+          </div>
+        </div>
+        <div class="passo">
+          <div>
+            <h3>Troque na hora certa</h3>
+            <p>A espuma perde resposta entre 600 e 800 km. Se as canelas ou os joelhos começarem a reclamar sem motivo, confira a quilometragem.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="wrap">
+      <h2>Drop em <span>números</span></h2>
+      <p class="intro">O drop muda onde o pé toca o chão primeiro. Quem troca de drop alto para baixo deve fazer a transição aos poucos.</p>
+      <div class="tabela-box">
+        <table>
+          <thead>
+            <tr><th>Drop</th><th>Pisada típica</th><th>Indicado para</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0–4 mm</td><td>Meio do pé</td><td>Corredores experientes, provas curtas</td></tr>
+            <tr><td>5–8 mm</td><td>Meio do pé ou calcanhar</td><td>Treinos de ritmo, uso versátil</td></tr>
+            <tr><td>9–12 mm</td><td>Calcanhar</td><td>Iniciantes, rodagens longas</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="wrap">
+      <h2>Quando <span>trocar</span>?</h2>
+      <p class="intro">Informe quantos quilômetros você corre por semana e há quanto tempo usa o tênis atual.</p>
+      <form class="calc" id="calc">
+        <div>
+          <label for="km-semana">Km por semana</label>
+          <input id="km-semana" type="number" min="1" max="300" value="25" inputmode="numeric">
+        </div>
+        <div>
+          <label for="semanas">Semanas de uso</label>
+          <input id="semanas" type="number" min="0" max="520" value="12" inputmode="numeric">
+        </div>
+        <div class="resultado" id="resultado" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <span>© 2026 Aurum Run</span>
+    <span>Dor persistente? Procure um médico do esporte.</span>
+  </div>
+</footer>
+
+<script>
+  var VIDA_KM = 700;
+  var form = document.getElementById("calc");
+  var kmSemana = document.getElementById("km-semana");
+  var semanas = document.getElementById("semanas");
+  var resultado = document.getElementById("resultado");
+
+  function calcular() {
+    var ks = Math.max(0, Number(kmSemana.value) || 0);
+    var s = Math.max(0, Number(semanas.value) || 0);
+    var usado = ks * s;
+    if (ks === 0) {
+      resultado.innerHTML = "Informe quantos km você corre por semana.";
+      return;
+    }
+    var restante = VIDA_KM - usado;
+    if (restante <= 0) {
+      resultado.innerHTML = "<strong>" + usado + " km</strong>Hora de trocar o tênis.";
+    } else {
+      var faltam = Math.ceil(restante / ks);
+      resultado.innerHTML = "<strong>" + faltam + (faltam === 1 ? " semana" : " semanas") + "</strong>até a troca (" + usado + " de " + VIDA_KM + " km)";
+    }
+  }
+
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+  kmSemana.addEventListener("input", calcular);
+  semanas.addEventListener("input", calcular);
+  calcular();
+</script>
+</body>
+</html>

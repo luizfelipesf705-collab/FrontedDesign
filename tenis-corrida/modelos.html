@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modelos | Aurum Run</title>
+<meta name="description" content="Catálogo de tênis de corrida Aurum Run.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="index.html">Aurum<span>Run</span></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="index.html">Início</a>
+      <a href="modelos.html" aria-current="page">Modelos</a>
+      <a href="guia.html">Guia</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="secao">
+    <div class="wrap">
+      <span class="etiqueta">Linha 2026</span>
+      <h2>Nossos <span>modelos</span></h2>
+      <p class="intro">Peso medido no número 40. Drop é a diferença de altura entre o calcanhar e a ponta do pé.</p>
+
+      <div class="filtros" role="group" aria-label="Filtrar por categoria">
+        <button type="button" id="f-todos" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button type="button" id="f-amortecimento" data-filtro="amortecimento" aria-pressed="false">Amortecimento</button>
+        <button type="button" id="f-estabilidade" data-filtro="estabilidade" aria-pressed="false">Estabilidade</button>
+        <button type="button" id="f-velocidade" data-filtro="velocidade" aria-pressed="false">Velocidade</button>
+      </div>
+
+      <div class="grade" id="grade"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <span>© 2026 Aurum Run</span>
+    <span>Preços sugeridos em reais.</span>
+  </div>
+</footer>
+
+<script>
+  var modelos = [
+    { nome: "Aurum Cloud", tipo: "amortecimento", desc: "Espuma alta e macia para os longões de domingo.", peso: 268, drop: 10, km: 800, preco: 799, cor: "#d4a537" },
+    { nome: "Aurum Daily", tipo: "amortecimento", desc: "O tênis do dia a dia. Confortável do 5K à meia maratona.", peso: 245, drop: 8, km: 750, preco: 649, cor: "#f0cf74" },
+    { nome: "Onyx Guide", tipo: "estabilidade", desc: "Suporte medial firme para pisada pronada.", peso: 272, drop: 10, km: 800, preco: 749, cor: "#b8892a" },
+    { nome: "Onyx Balance", tipo: "estabilidade", desc: "Estável sem ser pesado. Bom para quem está começando.", peso: 255, drop: 8, km: 700, preco: 599, cor: "#e2bb57" },
+    { nome: "Gold Tempo", tipo: "velocidade", desc: "Placa de nylon para treinos de ritmo e tiros na pista.", peso: 220, drop: 6, km: 600, preco: 899, cor: "#f0cf74" },
+    { nome: "Gold Carbon", tipo: "velocidade", desc: "Placa de carbono inteira. Feito para bater recorde na prova.", peso: 198, drop: 4, km: 400, preco: 1499, cor: "#d4a537" }
+  ];
+
+  var nomesTipo = { amortecimento: "Amortecimento", estabilidade: "Estabilidade", velocidade: "Velocidade" };
+
+  function tenis(cor) {
+    return '<svg viewBox="0 0 200 100" aria-hidden="true">' +
+      '<path d="M14 72 Q12 54 30 44 L58 30 Q70 24 80 34 L98 50 Q124 58 152 58 Q182 60 188 70 Z" fill="#1c1912" stroke="' + cor + '" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<path d="M8 78 Q8 70 18 70 L188 70 Q196 72 196 80 Q196 88 184 88 L22 88 Q8 88 8 78 Z" fill="' + cor + '"/>' +
+      '<path d="M66 40 L76 36 M72 46 L84 41 M80 52 L92 46" stroke="' + cor + '" stroke-width="2.5" stroke-linecap="round" fill="none"/>' +
+      '<path d="M40 62 Q90 50 160 64" stroke="' + cor + '" stroke-width="2" fill="none" opacity="0.6"/>' +
+      '</svg>';
+  }
+
+  function preco(v) {
+    return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+  }
+
+  function mostrar(filtro) {
+    var html = modelos
+      .filter(function (m) { return filtro === "todos" || m.tipo === filtro; })
+      .map(function (m) {
+        return '<article class="modelo">' +
+          '<div class="foto">' + tenis(m.cor) + '</div>' +
+          '<div class="corpo">' +
+            '<span class="tipo">' + nomesTipo[m.tipo] + '</span>' +
+            '<h3>' + m.nome + '</h3>' +
+            '<p>' + m.desc + '</p>' +
+            '<div class="specs">' +
+              '<div><strong>' + m.peso + ' g</strong>peso</div>' +
+              '<div><strong>' + m.drop + ' mm</strong>drop</div>' +
+              '<div><strong>' + m.km + ' km</strong>vida útil</div>' +
+            '</div>' +
+            '<span class="preco">' + preco(m.preco) + '</span>' +
+          '</div>' +
+        '</article>';
+      }).join("");
+    document.getElementById("grade").innerHTML = html;
+  }
+
+  document.querySelectorAll(".filtros button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".filtros button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+      mostrar(b.dataset.filtro);
+    });
+  });
+
+  mostrar("todos");
+</script>
+</body>
+</html>
